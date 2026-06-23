@@ -22,10 +22,14 @@ Kein Server, kein npm, kein Setup.
 
 | Datei | Beschreibung |
 |---|---|
-| `SKILL.md` | Codex Skill-Workflow: Feature-Briefing, Fit-Check, YAML, Deployment |
+| `SKILL.md` | Agentenagnostischer Orchestrator: Produktkontext, Fit-Check, YAML, Deployment |
 | `assets/aissist-prototype-renderer.html` | Der Renderer — standalone, läuft direkt im Browser |
+| `references/PRODUCT-CONTEXT.md` | AISSIST-Produktintention, Use Cases, UX-Prinzipien, Begriffe |
+| `references/FIT-CHECK.md` | Komponenten-/Layout-Fit und konservativ-vs-experimentell-Entscheidung |
+| `references/YAML-SPEC.md` | YAML-Schema, Props, Beispiel und Renderer-Regeln |
 | `references/DESIGN-SYSTEM.md` | Designsystem: Tokens, Komponenten, Vuetify-Mapping, Governance |
 | `references/LAYOUT-PRESETS.md` | Layout-Presets und Slot-Referenz |
+| `references/PROTOTYPE-WORKFLOW.md` | Lokales Deployment, Validierung und Sync |
 | `scripts/deploy-local.sh` | Lokaler HTTP-Server für reproduzierbare Feature-Dateien |
 | `assets/features/` | Optionaler Ordner für YAML-Feature-Dateien (Methode B) |
 
@@ -116,10 +120,11 @@ bestehenden Tokens sind nicht erlaubt.
 
 ---
 
-## Codex Skill
+## Agent Skill
 
-Für das AISSIST-Team gibt es einen Codex Skill (`aissist-prototyping`), der diesen
-Workflow unterstützt: Feature-Briefing → Fit-Check → YAML-Generierung → Deployment-Anweisung.
+Für das AISSIST-Team gibt es einen agentenagnostischen Skill
+(`aissist-prototyping`), der diesen Workflow unterstützt:
+Produktkontext → Fit-Check → YAML-Generierung → Validierung.
 
 ---
 
