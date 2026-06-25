@@ -33,6 +33,16 @@ keine neuen Typen, Varianten, Slots oder Layoutparameter erfinden.
 | A/B-Vergleich | `layout.preset: split` mit `left`/`right` |
 | Bildparameter | `editor`-Layout mit Inputs im `settings`-Slot |
 
+## Direkte Fits durch Renderer-Varianten
+
+| Gewünschtes Element | Direkter Fit |
+|---|---|
+| Prompt-nahes Datei-Management mit Aktivierung, Filter und Suche | `panel` `variant: file-manager` als Child von `input.prompt` |
+| Agent-/Objekt-Galerie mit Kategorieauswahl und Suche | `panel` `variant: filter-row` |
+| Sortierauswahl für Listen oder Galerien | `panel` `variant: sort-bar` |
+| Bildkategorie mit visuellen Detailoptionen | `panel` `variant: image-category-picker` im `settings`-Slot |
+| Screen soll mit geöffneter oder geschlossener Sidebar starten | `layout.sidebar: true|false` |
+
 Wenn Komposition reicht, sie im YAML nutzen und optional kurz begründen.
 
 ## Explizite Entscheidung

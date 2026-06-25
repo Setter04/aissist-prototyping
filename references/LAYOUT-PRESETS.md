@@ -11,9 +11,10 @@ freies CSS.
 
 ## Grundprinzip
 
-Eine Feature-Spec beschreibt **was** auf einem Screen liegt, nicht **wie** globale
-Shell-Funktionen funktionieren. Die Sidebar gehört zur AISSIST-Shell und ist in
-jedem Preset über den Button neben dem AISSIST-Logo ein- und ausklappbar.
+Eine Feature-Spec beschreibt **was** auf einem Screen liegt und darf den
+initialen Zustand der globalen Shell setzen. Die Sidebar gehört zur AISSIST-Shell
+und ist in jedem Preset über den Button neben dem AISSIST-Logo ein- und
+ausklappbar. Das Icon bleibt dabei immer im eingeklappten Menü-Look.
 
 Die Content-Struktur eines Screens wird über ein einziges Feld gesteuert:
 
@@ -23,28 +24,31 @@ screens:
     title: Titel
     layout:
       preset: default      # default · editor · fullscreen · split
+      sidebar: true        # optionaler Initialwert; überschreibt Preset-Default
     components:
       - ...
 ```
 
 Fehlt `preset`, greift Rückwärtskompatibilität: alte `settingsColumn:`-Flags werden
-weiterhin interpretiert und auf ein Preset abgebildet. Alte `sidebar:`-Flags
-sollen nicht mehr verwendet werden; die Sidebar ist globaler UI-State.
+weiterhin interpretiert und auf ein Preset abgebildet. `layout.sidebar` ist als
+Initialwert erlaubt: `true` öffnet die Sidebar beim Screen-Wechsel, `false`
+schließt sie. Danach bleibt der Zustand manuell toggelbar.
 
 ---
 
 ## Die vier Presets
 
-| Preset | Sidebar | Settings-Spalte | Struktur | Use Case |
+| Preset | Sidebar-Initialwert | Settings-Spalte | Struktur | Use Case |
 | --- | --- | --- | --- | --- |
-| `default` | global toggelbar | — | Content-Pane | Chat, Galerien, Listen |
-| `editor` | global toggelbar | ✅ (330px links) | Settings-Spalte + Content | Bildgenerierung, Konfiguration mit Live-Vorschau |
-| `fullscreen` | global toggelbar | — | Fokussierte Content-Fläche | Formulare, fokussierte Eingabe (Agent erstellen) |
-| `split` | global toggelbar | — | Zwei gleichwertige Hälften | Versionsvergleich, A/B-Bewertung |
+| `default` | an | — | Content-Pane | Chat, Galerien, Listen |
+| `editor` | an | ✅ (460px links) | Settings-Spalte + Chat-/Content-Pane | Bildgenerierung, Agent-Konfiguration mit Test-Chat |
+| `fullscreen` | aus | — | Fokussierte Content-Fläche | Formulare, fokussierte Eingabe (Agent erstellen) |
+| `split` | aus | — | Zwei gleichwertige Hälften | Versionsvergleich, A/B-Bewertung |
 
 ### `default`
 
-Die Standard-Content-Struktur. Bei geöffneter globaler Sidebar liegt rechts die
+Die Standard-Content-Struktur. Startet mit geöffneter globaler Sidebar, sofern
+`layout.sidebar` nichts anderes setzt. Bei geöffneter Sidebar liegt rechts die
 abgerundete Content-Pane. Erkennt automatisch Chat-Layout (wenn eine
 `input`-Komponente mit `variant: prompt` vorhanden ist) vs. Standard-Scroll-Layout.
 
@@ -55,8 +59,10 @@ layout:
 
 ### `editor`
 
-Wie `default`, zusätzlich eine 330px breite Settings-Spalte links der Content-Pane.
-Komponenten landen über `slot: settings` in dieser Spalte.
+Wie `default`, zusätzlich eine 460px breite Settings-Spalte links der Content-Pane.
+Komponenten landen über `slot: settings` in dieser Spalte. Liegt im Content-Bereich
+ein `input.prompt`, verhält sich die rechte Seite wie der normale Chat: leerer
+Startzustand, Prompt unten, Nachrichtenverlauf nach dem Senden.
 
 ```yaml
 layout:
@@ -73,9 +79,8 @@ components:
 
 ### `fullscreen`
 
-Fokussierte Content-Fläche ohne Settings- oder Split-Struktur. Die globale Sidebar
-kann trotzdem geöffnet werden; der Preset-Name meint die Screen-Content-Intention,
-nicht das Abschalten der Shell.
+Fokussierte Content-Fläche ohne Settings- oder Split-Struktur. Startet ohne
+Sidebar, kann aber über das statische Menü-Icon geöffnet werden.
 
 ```yaml
 layout:
@@ -84,9 +89,10 @@ layout:
 
 ### `split`
 
-Zwei gleichwertige, gerahmte Hälften nebeneinander. Komponenten werden über
-`slot: left` und `slot: right` zugewiesen. Auf schmalen Viewports (< 900px) stapeln
-sich die Hälften.
+Zwei gleichwertige, gerahmte Hälften nebeneinander. Startet ohne Sidebar,
+kann aber über das statische Menü-Icon geöffnet werden. Komponenten werden über
+`slot: left` und `slot: right` zugewiesen. Auf schmalen Viewports (< 900px)
+stapeln sich die Hälften.
 
 ```yaml
 layout:
@@ -113,6 +119,23 @@ components:
 
 Slots, die im aktiven Preset keine Bedeutung haben, werden ignoriert (die Komponente
 landet im Content-Bereich bzw. wird nicht angezeigt, je nach Preset).
+
+## Sidebar-Regel
+
+Die Sidebar ist globaler UI-State mit Preset-Initialisierung:
+
+| Quelle | Wirkung |
+| --- | --- |
+| `preset: default` | Sidebar startet sichtbar |
+| `preset: editor` | Sidebar startet sichtbar |
+| `preset: fullscreen` | Sidebar startet verborgen |
+| `preset: split` | Sidebar startet verborgen |
+| `layout.sidebar: true` | überschreibt Preset und startet sichtbar |
+| `layout.sidebar: false` | überschreibt Preset und startet verborgen |
+
+Beim Screen-Wechsel wird der initiale Zustand neu aus Preset und
+`layout.sidebar` abgeleitet. Danach kann die Nutzerin die Sidebar jederzeit über
+das statische Menü-Icon ein- oder ausklappen.
 
 ---
 

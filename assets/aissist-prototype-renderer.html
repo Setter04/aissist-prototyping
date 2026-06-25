@@ -204,24 +204,25 @@
     .screen-scroll::-webkit-scrollbar { width: 8px; }
     .screen-scroll::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
     .screen-inner {
-      max-width: 1050px;
-      width: 90%;
+      width: 60rem;
       margin: 0 auto;
       padding: 56px 0 48px;
     }
     .settings-col {
-      width: 330px;
+      width: 460px;
       flex-shrink: 0;
       overflow-y: auto;
       padding: 32px 24px 24px;
       scrollbar-width: thin;
       scrollbar-color: #555 transparent;
     }
+    .settings-col > * { margin-bottom: 24px; }
+    .settings-col > *:last-child { margin-bottom: 0; }
+    .settings-col .field-label { margin-bottom: 24px; }
 
     /* ===== Split-Layout (preset: split) ===== */
     .split-wrap {
-      max-width: 1500px;
-      width: 88%;
+      width: 60rem;
       margin: 0 auto;
       padding: 48px 0 48px;
       display: grid;
@@ -341,8 +342,6 @@
       text-overflow: ellipsis;
       max-width: 230px;
     }
-    .file-switch { transform: scale(0.9); }
-    .file-switch .v-selection-control { min-height: 0; }
 
     /* ===== Tabs ===== */
     .agent-segments {
@@ -406,6 +405,241 @@
     .adv-panel .panel-header { padding: 14px 20px; }
     .adv-panel .panel-body { background: #1b1b1b; padding: 14px 18px 18px; }
     .doc-progress { display: flex; align-items: center; }
+    .input-r-24 .v-field { border-radius: 24px !important; }
+    .input-r-24 .v-field__outline { border-radius: 24px !important; }
+    .input-r-24 .v-field__outline__start { border-radius: 24px 0 0 24px !important; flex-basis: 24px !important; }
+    .input-r-24 .v-field__outline__end { border-radius: 0 24px 24px 0 !important; }
+    .textarea-r24-wrapper {
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 24px;
+      padding: 12px 16px;
+    }
+    .textarea-r24-wrapper .v-textarea { width: 100%; }
+    .textarea-r24-wrapper .v-field__input { padding: 0; }
+    .doc-progress-pill {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--aissist-border);
+      border-radius: var(--radius-pill);
+      padding: 6px 16px;
+      white-space: nowrap;
+    }
+
+    /* ===== Sort Bar ===== */
+    .sort-bar {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      color: var(--aissist-text);
+      font-size: 16px;
+      position: relative;
+      user-select: none;
+    }
+    .sort-bar-label { font-size: 16px; }
+    .sort-bar-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: var(--aissist-surface-raised);
+      border: 1px solid var(--aissist-border);
+      border-radius: var(--radius-md);
+      min-width: 200px;
+      z-index: 100;
+      overflow: hidden;
+    }
+    .sort-bar-item {
+      padding: 12px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--aissist-text-secondary);
+    }
+    .sort-bar-item:hover { background: var(--aissist-surface-chip); color: var(--aissist-text); }
+    .sort-bar-item--active { color: var(--aissist-accent); font-weight: 700; }
+
+    /* ===== Image Category Picker ===== */
+    .icp-divider-label {
+      display: flex;
+      align-items: center;
+      font-size: 15px;
+      color: var(--aissist-text);
+      margin: 20px 0 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--aissist-border);
+    }
+    .icp-grid {
+      background: #1b1b1b;
+      padding: 16px 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .icp-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .icp-thumb {
+      width: 100%;
+      min-width: 0;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      background-color: var(--aissist-surface-chip);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 2px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+    .icp-option--active .icp-thumb { border-color: var(--aissist-accent); }
+    .icp-option:hover .icp-thumb { border-color: var(--aissist-border-light); }
+    .icp-label {
+      font-size: 13px;
+      color: var(--aissist-text-secondary);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* ===== File Manager (Prompt-Box Datei-Panel) ===== */
+    .fm-box { padding: 4px 0; }
+    .fm-body { padding: 14px 4px 4px; }
+    .fm-filter-row {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      border: 1px solid var(--aissist-border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .fm-filter-group {
+      padding: 10px 24px;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .fm-divider {
+      align-self: stretch;
+      height: auto;
+      border-color: var(--aissist-border) !important;
+      opacity: 1;
+    }
+    .fm-filter-title {
+      font-size: 13px;
+      color: var(--aissist-text-secondary);
+      margin-bottom: 6px;
+    }
+    .fm-filter-tabs { display: flex; gap: 18px; }
+    .fm-filter-tab {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--aissist-text-secondary);
+      cursor: pointer;
+      padding-bottom: 2px;
+      white-space: nowrap;
+    }
+    .fm-filter-tab--active {
+      color: var(--aissist-accent);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+    .fm-search {
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      flex: 1 1 0;
+      min-width: 0;
+      color: var(--aissist-text-secondary);
+    }
+    .fm-search-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--aissist-text);
+      font-size: 16px;
+      width: 100%;
+    }
+    .fm-search-input::placeholder { color: var(--aissist-text-secondary); }
+    .fm-action-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .fm-file-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .fm-file-card {
+      border: 1px solid var(--aissist-accent);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      min-width: 0;
+      transition: border-color 0.15s ease;
+    }
+    .fm-file-card--inactive { border-color: var(--aissist-border-light); }
+    .fm-file-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-right: 12px;
+      border: 1px solid var(--aissist-border-light);
+    }
+    .fm-file-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fm-file-name {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1 1 0;
+      min-width: 0;
+      margin-right: 8px;
+    }
+    .fm-file-card--inactive .fm-file-name { color: var(--aissist-text-secondary); }
+
+    /* ===== Custom Toggle (Datei aktiv/inaktiv) ===== */
+    .fm-toggle {
+      width: 40px;
+      height: 14px;
+      border-radius: 7px;
+      background: #878787;
+      flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .fm-toggle-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: -10px;
+      border-radius: 50%;
+      background: #cdbed5;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .fm-toggle--active { background: #a0ab1e; }
+    .fm-toggle--active .fm-toggle-thumb {
+      background: var(--aissist-accent);
+      transform: translateX(20px);
+    }
 
     /* ===== Prompt-Box ===== */
     .prompt-box {
@@ -413,7 +647,6 @@
       border-radius: var(--radius-lg);
       background: transparent;
       width: 100%;
-      max-width: 880px;
       position: relative;
     }
     .prompt-box .v-field { font-size: 17px; }
@@ -430,7 +663,7 @@
 
     /* ===== Chat ===== */
     .chat-scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #555 transparent; }
-    .chat-inner { max-width: 1100px; width: 100%; margin: 0 auto; }
+    .chat-inner { width: 60rem; margin: 0 auto; }
     .user-bubble {
       background: var(--aissist-bubble);
       border-radius: var(--radius-lg);
@@ -457,7 +690,7 @@
     /* ===== Upload ===== */
     .upload-zone {
       border: 1px dashed #888;
-      border-radius: 16px;
+      border-radius: 24px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -494,9 +727,11 @@
     }
 
     /* ===== Colorpicker ===== */
-    .color-picker-panel { border: 1px solid #ddd; border-radius: var(--radius-xl); overflow: hidden; }
-    .color-picker-panel .v-color-picker { background: transparent !important; box-shadow: none !important; }
-    .color-picker-panel .v-color-picker-canvas canvas { border-radius: 4px; }
+    .color-picker-trigger-field { cursor: pointer; }
+    .color-picker-trigger-field .v-field__input { cursor: pointer; }
+    .color-picker-expanded { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: var(--radius-xl); margin-top: 8px; }
+    .color-picker-expanded .v-color-picker { background: transparent !important; box-shadow: none !important; }
+    .color-picker-expanded .v-color-picker-canvas canvas { border-radius: 4px; }
     .color-swatch {
       width: 52px; height: 52px;
       border: 1px solid var(--aissist-border-light);
@@ -578,7 +813,7 @@
             <!-- App-Bar des Prototyps -->
             <div class="mock-appbar">
               <v-btn icon variant="text" size="small" class="ml-1" @click="sidebarOpen = !sidebarOpen">
-                <v-icon size="24">{{ sidebarOpen ? 'mdi-menu-open' : 'mdi-menu' }}</v-icon>
+                <v-icon size="24">mdi-menu</v-icon>
               </v-btn>
               <div class="mock-wordmark">AISSIST</div>
               <v-spacer></v-spacer>
@@ -684,7 +919,9 @@
                     </div>
                   </div>
                   <div class="d-flex justify-center pb-12 px-8" style="flex-shrink:0;">
-                    <spec-node v-if="promptNode" :node="promptNode" style="width:100%; max-width:880px;"></spec-node>
+                    <div class="chat-inner">
+                      <spec-node v-if="promptNode" :node="promptNode" style="width:100%;"></spec-node>
+                    </div>
                   </div>
                 </template>
 
@@ -709,7 +946,8 @@
                         </v-row>
                         <!-- Flex-Zeile (Chips, Buttons, kompakte Karten, Selects) -->
                         <div v-else-if="group.kind === 'row'" class="d-flex flex-wrap align-center mb-8" style="gap: 14px;">
-                          <spec-node v-for="n in group.items" :key="n._uid" :node="n" :class="n.type === 'input' ? 'flex-grow-1' : ''"></spec-node>
+                          <spec-node v-for="n in group.items" :key="n._uid" :node="n"
+                            :class="n.type === 'input' && !(n.props && n.props.width) ? 'flex-grow-1' : ''"></spec-node>
                         </div>
                         <!-- Einzelkomponente -->
                         <div v-else class="mb-8">
@@ -784,22 +1022,6 @@ screens:
     layout:
       preset: default
     components:
-      - type: message
-        variant: user
-        props:
-          text: Fasse mir die beiden Dokumente kompakt zusammen.
-          files: [DOCX, XLSX]
-      - type: message
-        variant: assistant
-        props:
-          html: >
-            <p>Hier ist eine kompakte Zusammenfassung der beiden Dokumente.</p>
-            <h2>Kernthema</h2>
-            <p>Das Gespräch dreht sich um die Weiterentwicklung von
-            <strong>AISSIST</strong> hin zu einer stärker
-            <strong>agentischen Plattform</strong>.</p>
-            <ul><li>Zunächst werden eher <strong>generische Skills</strong> gebaut.</li>
-            <li>Die Nutzung zeigt einen <strong>kontinuierlichen Anstieg</strong>.</li></ul>
       - type: input
         variant: prompt
         action: send
@@ -809,18 +1031,26 @@ screens:
           counters: true
         children:
           - type: panel
-            variant: collapsible
-            label: Dateien 2 / 2
-            props: { collapsed: true, infoIcon: true, progress: 18, progressLabel: "Dokumentenwissen:" }
-            children:
-              - type: card
-                variant: compact
-                label: AISSIST_Deep-Dive.docx
-                props: { ext: DOCX, active: true }
-              - type: card
-                variant: compact
-                label: Dummy_Daten.xlsx
-                props: { ext: XLSX, active: true }
+            variant: file-manager
+            props:
+              collapsed: false
+              progress: 1
+              progressLabel: "Dokumentenwissen:"
+              files:
+                - name: KI_Dateiverarbeitung.xlsx
+                  ext: xlsx
+                  active: true
+                - name: AISSIST - Neue Funktionen.docx
+                  ext: docx
+                  active: true
+                - name: gpt-image-2_17.png
+                  ext: img
+                  active: false
+                  image: https://picsum.photos/seed/dog-duo-aissist/200/200
+                - name: gpt-image-1_5.png
+                  ext: img
+                  active: true
+                  image: https://picsum.photos/seed/news-magazine-aissist/200/200
           - type: chip
             variant: neutral
             label: GPT 5.4
@@ -851,16 +1081,19 @@ screens:
           items: [Favoriten, Meine Agents, Alle Agents]
           active: Favoriten
           icon: mdi-star
-      - type: input
-        variant: select
+      - type: panel
+        variant: filter-row
         props:
-          placeholder: Kategorien
-          items: [Alle, Redaktion, Produktion, Intern]
-          rounded: pill
-      - type: input
-        variant: search
+          selectPlaceholder: Kategorien
+          selectItems: [Alle, Redaktion, Produktion, Intern]
+          searchPlaceholder: Meine Favoriten durchsuchen
+          selectWidth: 221
+          searchWidth: 568
+      - type: panel
+        variant: sort-bar
         props:
-          placeholder: Meine Favoriten durchsuchen
+          label: Alphabetisch A-Z
+          items: [Alphabetisch A-Z, Alphabetisch Z-A, Zuletzt genutzt, Beliebteste]
       - type: card
         variant: create
         label: Neuen Agent erstellen
@@ -888,57 +1121,106 @@ screens:
           robot: true
           infoIcon: true
 
-  # ---------- 3 · Agent-Editor (preset: fullscreen) ----------
+  # ---------- 3 · Agent-Editor (preset: editor) ----------
   - id: editor
     title: Agent erstellen
+    subtitle: Konfiguriere links den Agent und teste ihn rechts im Chat.
     layout:
-      preset: fullscreen
+      preset: editor
     components:
       - type: input
         variant: text
         label: Titel
-        props: { placeholder: Titel des Agents, rounded: lg }
+        slot: settings
+        props: { placeholder: Titel des Agents, rounded: pill }
       - type: input
         variant: textarea
         label: Beschreibung
-        props: { placeholder: Beschreibung des Agents, rows: 3 }
+        slot: settings
+        props: { placeholder: Beschreibung des Agents, rows: 3, rounded: 24 }
       - type: input
         variant: select
         label: Modell
+        slot: settings
         props:
           items: ["GPT 5.1 (Reasoning: low)", GPT 5.4, GPT 4o, Claude Sonnet 4.5]
           value: GPT 5.4
-          rounded: lg
+          rounded: pill
       - type: input
         variant: textarea
         label: Systemprompt
-        props: { placeholder: "Definiere hier, wie sich der KI-Agent verhalten soll", rows: 5 }
+        slot: settings
+        props: { placeholder: "Definiere hier, wie sich der KI-Agent verhalten soll", rows: 5, rounded: 24 }
       - type: upload
         label: Dokumente hochladen
+        slot: settings
         props:
           formats: "jpg, jpeg, png, pdf, docx"
           maxSize: 15 MB
       - type: input
         variant: switch
         label: Websuche
+        slot: settings
       - type: input
         variant: slider
         label: Temperature
+        slot: settings
         props: { min: 0, max: 2, step: 0.1, value: 1 }
-      - type: chip
-        variant: removable
-        label: Print
-      - type: chip
-        variant: removable
-        label: Digital
       - type: button
         variant: outlined
         label: Abbrechen
+        slot: settings
         action: navigate:agents
       - type: button
         variant: primary
         label: Speichern
+        slot: settings
         action: navigate:agents
+      - type: input
+        variant: prompt
+        action: send
+        props:
+          placeholder: Teste deinen Agent hier im Chat.
+          hint: Rechtliche Hinweise
+          counters: true
+        children:
+          - type: panel
+            variant: file-manager
+            props:
+              collapsed: false
+              progress: 1
+              progressLabel: "Dokumentenwissen:"
+              files:
+                - name: KI_Dateiverarbeitung.xlsx
+                  ext: xlsx
+                  active: true
+                - name: AISSIST - Neue Funktionen.docx
+                  ext: docx
+                  active: true
+                - name: gpt-image-2_17.png
+                  ext: img
+                  active: false
+                  image: https://picsum.photos/seed/dog-duo-aissist/200/200
+                - name: gpt-image-1_5.png
+                  ext: img
+                  active: true
+                  image: https://picsum.photos/seed/news-magazine-aissist/200/200
+          - type: chip
+            variant: neutral
+            label: GPT 5.4
+            props: { icon: mdi-creation }
+          - type: chip
+            variant: active
+            label: Standard
+            props: { icon: mdi-head }
+          - type: chip
+            variant: active
+            label: Websuche
+            props: { icon: mdi-web }
+          - type: chip
+            variant: neutral
+            label: Erweiterte Einstellungen
+            props: { icon: mdi-cog }
 
   # ---------- 4 · Bild generieren (preset: editor) ----------
   - id: bildgen
@@ -968,23 +1250,63 @@ screens:
         label: Color Picker / Farbauswahl
         slot: settings
       - type: panel
-        variant: accordion
-        label: Erweiterte Einstellungen
+        variant: image-category-picker
+        label: Bildkategorie
         slot: settings
-        children:
-          - type: panel
-            label: Stil
-            props: { collapsed: false }
-            children:
-              - { type: chip, variant: removable, label: Nahaufnahme }
-              - { type: chip, variant: removable, label: Aquarell }
-              - { type: chip, variant: removable, label: Illustration }
-          - type: panel
-            label: Beleuchtungseffekt
-            props: { collapsed: true }
-            children:
-              - { type: chip, variant: removable, label: Goldene Stunde }
-              - { type: chip, variant: removable, label: Neonlicht }
+        props:
+          placeholder: Bitte auswählen
+          categories: [Fotografie, Kunst]
+          sectionsLabel: Erweiterte Einstellungen
+          sections:
+            - key: stil
+              label: Stil
+              options:
+                - label: Nahaufnahme
+                  image: https://picsum.photos/seed/stil-nahaufnahme/200/200
+                - label: Makroaufnahme
+                  image: https://picsum.photos/seed/stil-makroaufnahme/200/200
+                - label: Landschaftsaufnahme
+                  image: https://picsum.photos/seed/stil-landschaftsaufnahme/200/200
+                - label: Vogelperspektive
+                  image: https://picsum.photos/seed/stil-vogelperspektive/200/200
+                - label: Froschperspektive
+                  image: https://picsum.photos/seed/stil-froschperspektive/200/200
+                - label: Weitwinkelaufnahme
+                  image: https://picsum.photos/seed/stil-weitwinkelaufnahme/200/200
+                - label: Aquarell
+                  image: https://picsum.photos/seed/stil-aquarell/200/200
+                - label: Strichzeichnung
+                  image: https://picsum.photos/seed/stil-strichzeichnung/200/200
+                - label: Illustration
+                  image: https://picsum.photos/seed/stil-illustration/200/200
+            - key: beleuchtungseffekt
+              label: Beleuchtungseffekt
+              options:
+                - label: Atmosphärisch
+                  image: https://picsum.photos/seed/licht-atmosphaerisch/200/200
+                - label: Studio Beleuchtung
+                  image: https://picsum.photos/seed/licht-studio/200/200
+                - label: Gegenlicht
+                  image: https://picsum.photos/seed/licht-gegenlicht/200/200
+                - label: natürliches Licht
+                  image: https://picsum.photos/seed/licht-natuerlich/200/200
+                - label: Weiches Licht
+                  image: https://picsum.photos/seed/licht-weich/200/200
+                - label: Hartes Licht
+                  image: https://picsum.photos/seed/licht-hart/200/200
+            - key: farbgebung
+              label: Farbgebung
+              options:
+                - label: Goldene Stunde
+                  image: https://picsum.photos/seed/farbe-goldenestunde/200/200
+                - label: Natürliche Farben
+                  image: https://picsum.photos/seed/farbe-natuerlich/200/200
+                - label: Gesättigte Farben
+                  image: https://picsum.photos/seed/farbe-gesaettigt/200/200
+                - label: Ungesättigte Farben
+                  image: https://picsum.photos/seed/farbe-ungesaettigt/200/200
+                - label: Graustufen
+                  image: https://picsum.photos/seed/farbe-graustufen/200/200
       - type: input
         variant: prompt
         action: send
@@ -992,39 +1314,6 @@ screens:
           placeholder: Gib hier deinen Prompt ein.
           hint: Rechtliche Hinweise
 
-  # ---------- 5 · Vergleich (preset: split) ----------
-  # Zwei gleichwertige Hälften. slot: left / right steuert die Seite.
-  - id: vergleich
-    title: Versionsvergleich
-    subtitle: Stelle zwei Varianten nebeneinander zur Bewertung.
-    layout:
-      preset: split
-    components:
-      - type: card
-        variant: default
-        slot: left
-        label: Variante A
-        props:
-          description: Konservativer Entwurf, nah an der bestehenden Struktur.
-          infoIcon: true
-      - type: input
-        variant: textarea
-        slot: left
-        label: Notizen A
-        props: { placeholder: Anmerkungen zu Variante A, rows: 4 }
-      - type: card
-        variant: default
-        slot: right
-        label: Variante B
-        props:
-          description: Experimenteller Entwurf mit neuem Layout-Ansatz.
-          robot: true
-          infoIcon: true
-      - type: input
-        variant: textarea
-        slot: right
-        label: Notizen B
-        props: { placeholder: Anmerkungen zu Variante B, rows: 4 }
 `;
 
     /* ============================================================
@@ -1058,6 +1347,32 @@ screens:
       if (node.type === 'panel') {
         st.collapsed = p.collapsed != null ? !!p.collapsed : false;
         st.dialog = false;
+        if (node.variant === 'sort-bar') {
+          st.value = p.items ? p.items[0] : (p.label || '');
+          st.open = false;
+        }
+        if (node.variant === 'filter-row') {
+          st.select = null;
+          st.search = '';
+        }
+        if (node.variant === 'image-category-picker') {
+          st.category = p.value || null;
+          st.openSection = (p.sections && p.sections.length) ? p.sections[0].key : null;
+          st.selected = {};
+        }
+        if (node.variant === 'file-manager') {
+          st.collapsed = p.collapsed != null ? !!p.collapsed : false;
+          st.fileTab = 'alle';
+          st.typeTab = 'alle';
+          st.search = '';
+          st.files = (p.files || []).map((f, i) => ({
+            id: i,
+            name: f.name,
+            ext: f.ext,
+            image: f.image || null,
+            active: f.active != null ? !!f.active : true,
+          }));
+        }
       }
       if (node.type === 'card') {
         st.favorite = !!p.favorite;
@@ -1118,16 +1433,33 @@ screens:
 
         // Prompt
         const promptValue = ref('');
+        const fileManagerOpen = ref(false);
+        watch(() => props.node._uid, () => {
+          promptValue.value = '';
+          fileManagerOpen.value = false;
+        });
         const wordCount = computed(() => promptValue.value.trim() ? promptValue.value.trim().split(/\s+/).length : 0);
         const charCount = computed(() => promptValue.value.length);
         const tokenCount = computed(() => Math.round(charCount.value * 0.48));
-        const sendPrompt = () => {
-          if (!promptValue.value.trim()) return;
-          bus.sendMessage(promptValue.value.trim(), props.node);
-          promptValue.value = '';
-        };
         const promptPanels = computed(() => props.node.children.filter(c => c.type === 'panel'));
         const promptChips = computed(() => props.node.children.filter(c => c.type === 'chip'));
+        const hasPromptPanels = computed(() => promptPanels.value.length > 0);
+        const activePromptFiles = computed(() => {
+          if (!fileManagerOpen.value) return [];
+          return promptPanels.value
+            .filter(panel => panel.variant === 'file-manager')
+            .flatMap(panel => {
+              const state = nodeState[panel._uid] || {};
+              return (state.files || [])
+                .filter(file => file.active)
+                .map(file => (file.ext || file.name || 'DATEI').toUpperCase());
+            });
+        });
+        const sendPrompt = () => {
+          if (!promptValue.value.trim()) return;
+          bus.sendMessage(promptValue.value.trim(), props.node, activePromptFiles.value);
+          promptValue.value = '';
+        };
 
         // Colorpicker-Swatches
         const onSwatchClick = (i) => {
@@ -1136,13 +1468,35 @@ screens:
           else { s.swatches[i] = s.color; s.selectedSwatch = i; }
         };
 
+        // Datei-Manager (Prompt-Box eingebettetes Datei-Panel)
+        const fmActiveCount = computed(() => (st.value.files || []).filter(f => f.active).length);
+        const fmFilteredFiles = computed(() => {
+          const s = st.value;
+          let list = s.files || [];
+          if (s.fileTab === 'aktiv') list = list.filter(f => f.active);
+          if (s.typeTab !== 'alle') list = list.filter(f => (f.ext || '').toLowerCase() === s.typeTab);
+          if (s.search && s.search.trim()) {
+            const q = s.search.trim().toLowerCase();
+            list = list.filter(f => f.name.toLowerCase().includes(q));
+          }
+          return list;
+        });
+        const fmActivateAll = () => { (st.value.files || []).forEach(f => { f.active = true; }); };
+        const fmDeactivateAll = () => { (st.value.files || []).forEach(f => { f.active = false; }); };
+        const fmRemoveFile = (file) => {
+          const list = st.value.files || [];
+          const idx = list.findIndex(f => f.id === file.id);
+          if (idx > -1) list.splice(idx, 1);
+        };
+
         const toggleTab = (item) => { st.value.active = item; };
         const togglePanel = () => { st.value.collapsed = !st.value.collapsed; };
         const childState = (c) => nodeState[c._uid] || {};
 
         return { st, p, v, act, statusColor, addDemoFile, removeUpload,
-                 promptValue, wordCount, charCount, tokenCount, sendPrompt,
-                 promptPanels, promptChips, onSwatchClick, toggleTab, togglePanel, childState, bus };
+                 promptValue, fileManagerOpen, hasPromptPanels, wordCount, charCount, tokenCount, sendPrompt,
+                 promptPanels, promptChips, onSwatchClick, toggleTab, togglePanel, childState, bus,
+                 fmActiveCount, fmFilteredFiles, fmActivateAll, fmDeactivateAll, fmRemoveFile };
       },
       template: `
         <!-- ===================== BUTTON ===================== -->
@@ -1167,9 +1521,11 @@ screens:
         <!-- ===================== INPUT ===================== -->
         <div v-else-if="node.type === 'input' && v === 'prompt'" class="prompt-box">
           <!-- Eingebettete Panels (z. B. Datei-Manager) -->
-          <template v-for="pn in promptPanels" :key="pn._uid">
-            <div class="px-2 pt-2"><spec-node :node="pn"></spec-node></div>
-            <v-divider class="mt-2"></v-divider>
+          <template v-if="fileManagerOpen">
+            <template v-for="pn in promptPanels" :key="pn._uid">
+              <div class="px-2 pt-2"><spec-node :node="pn"></spec-node></div>
+              <v-divider class="mt-2"></v-divider>
+            </template>
           </template>
           <div class="pa-2" style="position: relative;">
             <v-textarea
@@ -1182,7 +1538,10 @@ screens:
               <v-icon size="26">mdi-close-circle</v-icon>
             </v-btn>
             <div class="d-flex align-center flex-wrap px-2 pb-1" style="gap: 8px;">
-              <v-btn icon variant="text" size="small"><v-icon size="24">mdi-plus</v-icon></v-btn>
+              <v-btn icon variant="text" size="small" :color="fileManagerOpen ? 'accent' : undefined"
+                :disabled="!hasPromptPanels" @click="fileManagerOpen = !fileManagerOpen">
+                <v-icon size="24">mdi-plus</v-icon>
+              </v-btn>
               <spec-node v-for="c in promptChips" :key="c._uid" :node="c"></spec-node>
               <v-spacer></v-spacer>
               <v-btn icon color="accent" size="48" variant="flat" @click="sendPrompt">
@@ -1203,21 +1562,21 @@ screens:
 
         <div v-else-if="node.type === 'input' && v === 'colorpicker'">
           <div v-if="node.label" class="field-label"><span>{{ node.label }}</span><v-icon size="18" class="ml-3">mdi-information-outline</v-icon></div>
-          <div class="color-picker-panel">
-            <div class="d-flex align-center px-5 py-4" style="cursor:pointer;" @click="st.open = !st.open">
-              <span style="color:#9a9a9a; font-size:17px;">{{ p.placeholder || 'Wähle deine Farben' }}</span>
-              <v-spacer></v-spacer>
-              <v-icon size="24">{{ st.open ? 'mdi-menu-up' : 'mdi-menu-down' }}</v-icon>
-            </div>
-            <div v-show="st.open" class="px-4 pb-5">
-              <v-color-picker v-model="st.color" :modes="['hex']" hide-inputs elevation="0" canvas-height="150" width="100%" class="mb-4"></v-color-picker>
-              <v-text-field v-model="st.color" variant="outlined" density="comfortable" rounded="pill" hide-details placeholder="Hex Code" class="mb-5"></v-text-field>
-              <div class="d-flex justify-space-between">
-                <div v-for="(s, i) in st.swatches" :key="i"
-                  :class="['color-swatch', { 'color-swatch--active': st.selectedSwatch === i && s }]"
-                  :style="s ? { background: s } : {}" @click="onSwatchClick(i)">
-                  <v-icon v-if="!s" size="22">mdi-plus</v-icon>
-                </div>
+          <v-text-field
+            :model-value="p.placeholder || 'Wähle deine Farben'"
+            variant="outlined" density="comfortable" rounded="pill" hide-details readonly
+            :append-inner-icon="st.open ? 'mdi-menu-up' : 'mdi-menu-down'"
+            class="color-picker-trigger-field"
+            @click="st.open = !st.open"
+          ></v-text-field>
+          <div v-show="st.open" class="color-picker-expanded px-4 pt-4 pb-5">
+            <v-color-picker v-model="st.color" :modes="['hex']" hide-inputs elevation="0" canvas-height="150" width="100%" class="mb-4"></v-color-picker>
+            <v-text-field v-model="st.color" variant="outlined" density="comfortable" rounded="pill" hide-details placeholder="Hex Code" class="mb-5"></v-text-field>
+            <div class="d-flex justify-space-between">
+              <div v-for="(s, i) in st.swatches" :key="i"
+                :class="['color-swatch', { 'color-swatch--active': st.selectedSwatch === i && s }]"
+                :style="s ? { background: s } : {}" @click="onSwatchClick(i)">
+                <v-icon v-if="!s" size="22">mdi-plus</v-icon>
               </div>
             </div>
           </div>
@@ -1234,8 +1593,9 @@ screens:
 
         <div v-else-if="node.type === 'input' && v === 'switch'">
           <div v-if="node.label" class="field-label"><span>{{ node.label }}</span><v-icon size="18" class="ml-3">mdi-information-outline</v-icon></div>
-          <v-switch v-model="st.value" color="accent" inset hide-details density="compact"
-            :label="st.value ? 'An' : 'Aus'"></v-switch>
+          <div class="fm-toggle" :class="{ 'fm-toggle--active': st.value }" @click="st.value = !st.value">
+            <div class="fm-toggle-thumb"></div>
+          </div>
         </div>
 
         <div v-else-if="node.type === 'input' && v === 'select'" :style="p.width ? { maxWidth: p.width + 'px' } : {}">
@@ -1250,11 +1610,11 @@ screens:
 
         <div v-else-if="node.type === 'input' && v === 'textarea'">
           <div v-if="node.label" class="field-label"><span>{{ node.label }}</span><v-icon size="18" class="ml-3">mdi-information-outline</v-icon></div>
-          <v-textarea v-model="st.value" variant="outlined" rounded="lg" :rows="p.rows || 3" no-resize hide-details
-            :placeholder="p.placeholder"></v-textarea>
+          <v-textarea v-model="st.value" variant="outlined" :rounded="p.rounded || 'lg'" :rows="p.rows || 3" no-resize hide-details
+            :placeholder="p.placeholder" :class="p.rounded === 24 || p.rounded === '24' ? 'input-r-24' : ''"></v-textarea>
         </div>
 
-        <div v-else-if="node.type === 'input' && v === 'search'" class="flex-grow-1">
+        <div v-else-if="node.type === 'input' && v === 'search'" class="flex-grow-1" :style="p.width ? { width: p.width + 'px', maxWidth: p.width + 'px', flexGrow: 0 } : {}">
           <div v-if="node.label" class="field-label"><span>{{ node.label }}</span><v-icon size="18" class="ml-3">mdi-information-outline</v-icon></div>
           <v-text-field v-model="st.value" variant="outlined" density="comfortable" rounded="pill" hide-details
             :placeholder="p.placeholder || 'Suche'" prepend-inner-icon="mdi-magnify"></v-text-field>
@@ -1305,7 +1665,9 @@ screens:
           <v-btn icon variant="text" size="x-small" class="mr-1" @click="st.visible = false">
             <v-icon size="20">mdi-delete</v-icon>
           </v-btn>
-          <v-switch v-model="st.active" color="accent" hide-details density="compact" inset class="file-switch flex-shrink-0"></v-switch>
+          <div class="fm-toggle" :class="{ 'fm-toggle--active': st.active }" @click="st.active = !st.active">
+            <div class="fm-toggle-thumb"></div>
+          </div>
         </div>
 
         <div v-else-if="node.type === 'card' && st.visible" class="agent-card">
@@ -1352,6 +1714,157 @@ screens:
         </div>
 
         <!-- ===================== PANEL ===================== -->
+        <div v-else-if="node.type === 'panel' && v === 'filter-row'" class="d-flex align-center" style="gap: 16px; width: 100%;">
+          <div style="width: 221px; flex-shrink: 0; flex-grow: 0;">
+            <v-select
+              v-model="st.select"
+              :items="p.selectItems || []"
+              variant="outlined" density="comfortable" rounded="pill" hide-details
+              :placeholder="p.selectPlaceholder || 'Auswählen'"
+              style="width: 100%;"
+            ></v-select>
+          </div>
+          <div style="flex: 1 1 0; min-width: 0;">
+            <v-text-field
+              v-model="st.search"
+              variant="outlined" density="comfortable" rounded="pill" hide-details
+              :placeholder="p.searchPlaceholder || 'Suchen'"
+              prepend-inner-icon="mdi-magnify"
+              style="width: 100%;"
+            ></v-text-field>
+          </div>
+        </div>
+
+        <div v-else-if="node.type === 'panel' && v === 'sort-bar'" class="d-flex justify-end align-center">
+          <div class="sort-bar" @click="st.open = !st.open">
+            <v-icon size="20" class="mr-2">mdi-sort</v-icon>
+            <span class="sort-bar-label">{{ st.value }}</span>
+            <v-icon size="20" class="ml-2">{{ st.open ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
+            <div v-if="st.open" class="sort-bar-menu">
+              <div v-for="item in (p.items || [])" :key="item"
+                :class="['sort-bar-item', { 'sort-bar-item--active': st.value === item }]"
+                @click.stop="st.value = item; st.open = false">
+                {{ item }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-else-if="node.type === 'panel' && v === 'image-category-picker'">
+          <div v-if="node.label" class="field-label"><span>{{ node.label }}</span><v-icon size="18" class="ml-3">mdi-information-outline</v-icon></div>
+          <v-select
+            v-model="st.category"
+            :items="p.categories || []"
+            variant="outlined" density="comfortable" rounded="pill" hide-details
+            clearable
+            :placeholder="p.placeholder || 'Bitte auswählen'"
+          ></v-select>
+
+          <template v-if="st.category">
+            <div class="icp-divider-label">
+              <span>{{ p.sectionsLabel || 'Erweiterte Einstellungen' }}</span>
+              <v-icon size="18" class="ml-3">mdi-information-outline</v-icon>
+            </div>
+            <div class="adv-panel">
+              <template v-for="(sec, si) in (p.sections || [])" :key="sec.key">
+                <v-divider v-if="si > 0"></v-divider>
+                <div class="panel-header" @click="st.openSection = (st.openSection === sec.key ? null : sec.key)">
+                  <span>{{ sec.label }}</span>
+                  <v-icon size="18" class="ml-3">mdi-information-outline</v-icon>
+                  <v-spacer></v-spacer>
+                  <v-icon size="22">{{ st.openSection === sec.key ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
+                </div>
+                <div v-show="st.openSection === sec.key" class="icp-grid">
+                  <div v-for="opt in sec.options" :key="opt.label"
+                    :class="['icp-option', { 'icp-option--active': st.selected[sec.key] === opt.label }]"
+                    @click="st.selected = { ...st.selected, [sec.key]: opt.label }">
+                    <div class="icp-thumb" :style="{ backgroundImage: 'url(' + opt.image + ')' }"></div>
+                    <span class="icp-label">{{ opt.label }}</span>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+        </div>
+
+        <div v-else-if="node.type === 'panel' && v === 'file-manager'" class="fm-box">
+          <div class="panel-header" @click="st.collapsed = !st.collapsed">
+            <v-icon size="24" class="mr-2">{{ st.collapsed ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
+            <span>Dateien {{ fmActiveCount }} / {{ (st.files || []).length }}</span>
+            <v-spacer></v-spacer>
+            <v-icon size="22">mdi-information-outline</v-icon>
+          </div>
+
+          <div v-show="!st.collapsed" class="fm-body">
+            <div class="fm-filter-row">
+              <div class="fm-filter-group">
+                <div class="fm-filter-title">Dateien</div>
+                <div class="fm-filter-tabs">
+                  <span :class="['fm-filter-tab', { 'fm-filter-tab--active': st.fileTab === 'alle' }]"
+                    @click="st.fileTab = 'alle'">ALLE ({{ (st.files || []).length }})</span>
+                  <span :class="['fm-filter-tab', { 'fm-filter-tab--active': st.fileTab === 'aktiv' }]"
+                    @click="st.fileTab = 'aktiv'">AKTIV ({{ fmActiveCount }})</span>
+                </div>
+              </div>
+              <v-divider vertical class="fm-divider"></v-divider>
+              <div class="fm-filter-group">
+                <div class="fm-filter-title">Dateityp</div>
+                <div class="fm-filter-tabs">
+                  <span :class="['fm-filter-tab', { 'fm-filter-tab--active': st.typeTab === 'alle' }]"
+                    @click="st.typeTab = 'alle'">ALLE</span>
+                  <span :class="['fm-filter-tab', { 'fm-filter-tab--active': st.typeTab === 'pdf' }]"
+                    @click="st.typeTab = 'pdf'">PDF</span>
+                  <span :class="['fm-filter-tab', { 'fm-filter-tab--active': st.typeTab === 'img' }]"
+                    @click="st.typeTab = 'img'">IMG</span>
+                  <span :class="['fm-filter-tab', { 'fm-filter-tab--active': st.typeTab === 'xlsx' }]"
+                    @click="st.typeTab = 'xlsx'">XLSX</span>
+                </div>
+              </div>
+              <v-divider vertical class="fm-divider"></v-divider>
+              <div class="fm-search">
+                <v-icon size="20" class="mr-2">mdi-magnify</v-icon>
+                <input v-model="st.search" placeholder="Suche" class="fm-search-input" />
+              </div>
+            </div>
+
+            <div class="fm-action-row">
+              <v-btn rounded="pill" color="accent" variant="flat" height="40"
+                class="text-black btn-cta" @click="fmActivateAll">ALLE AKTIVIEREN</v-btn>
+              <v-btn rounded="pill" color="accent" variant="flat" height="40"
+                class="text-black btn-cta" @click="fmDeactivateAll">ALLE DEAKTIVIEREN</v-btn>
+              <v-spacer></v-spacer>
+              <div v-if="p.progress != null" class="doc-progress-pill" @click.stop>
+                <span class="mr-2" style="font-size:14px;">{{ p.progressLabel || 'Dokumentenwissen:' }}</span>
+                <v-icon size="16" class="mr-2">mdi-information-outline</v-icon>
+                <v-progress-linear :model-value="p.progress" color="accent" bg-color="#4a4a4a" height="8" rounded
+                  style="width:100px;" class="mr-2"></v-progress-linear>
+                <span style="font-size:14px;">{{ p.progress }}%</span>
+              </div>
+            </div>
+
+            <div class="fm-file-grid">
+              <div v-for="file in fmFilteredFiles" :key="file.id"
+                :class="['fm-file-card', { 'fm-file-card--inactive': !file.active }]">
+                <div class="fm-file-thumb">
+                  <img v-if="file.image" :src="file.image" :alt="file.name" />
+                  <svg v-else viewBox="0 0 24 24" width="26" height="26">
+                    <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" fill="none" stroke="#fff" stroke-width="1.1"/>
+                    <path d="M14 2v5h5" fill="none" stroke="#fff" stroke-width="1.1"/>
+                    <text x="12" y="16.5" text-anchor="middle" font-size="4.6" fill="#fff" font-weight="700">{{ (file.ext || '').toUpperCase() }}</text>
+                  </svg>
+                </div>
+                <span class="fm-file-name">{{ file.name }}</span>
+                <v-btn icon variant="text" size="x-small" class="mr-1" @click="fmRemoveFile(file)">
+                  <v-icon size="20">mdi-delete</v-icon>
+                </v-btn>
+                <div class="fm-toggle" :class="{ 'fm-toggle--active': file.active }" @click="file.active = !file.active">
+                  <div class="fm-toggle-thumb"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div v-else-if="node.type === 'panel' && v === 'accordion'">
           <div v-if="node.label" class="field-label"><span>{{ node.label }}</span><v-icon size="18" class="ml-3">mdi-information-outline</v-icon></div>
           <div class="adv-panel">
@@ -1582,29 +2095,31 @@ screens:
 
         const sidebarOpen = ref(true);
 
-        // Preset-Auflösung. Vier benannte Presets steuern die Content-Struktur.
-        // Die Sidebar ist eine globale Shell-Funktion und wird unabhängig
-        // vom Preset über sidebarOpen ein- und ausgeklappt.
-        // Rückwärtskompatibel: alte settingsColumn-Flags werden weiterhin
-        // interpretiert, wenn kein preset gesetzt ist. Alte sidebar-Flags
-        // steuern nicht mehr das Preset; die Sidebar ist globaler UI-State.
+        // Preset-Auflösung. Vier benannte Presets steuern die Content-Struktur
+        // und den initialen Sidebar-Zustand. Die Sidebar bleibt danach eine
+        // globale Shell-Funktion und ist über das statische Menü-Icon toggelbar.
+        // Rückwärtskompatibel: alte sidebar/settingsColumn-Flags werden
+        // weiterhin interpretiert, wenn kein preset gesetzt ist.
         const PRESETS = {
-          default:    { settingsCol: false, split: false },
-          editor:     { settingsCol: true,  split: false },
-          fullscreen: { settingsCol: false, split: false },
-          split:      { settingsCol: false, split: true  },
+          default:    { sidebar: true,  settingsCol: false, split: false },
+          editor:     { sidebar: true,  settingsCol: true,  split: false },
+          fullscreen: { sidebar: false, settingsCol: false, split: false },
+          split:      { sidebar: false, settingsCol: false, split: true  },
         };
         const rawLayout = computed(() => (screen.value && screen.value.layout) || {});
         const layout = computed(() => {
           const l = rawLayout.value;
           if (l.preset && PRESETS[l.preset]) {
-            return { preset: l.preset, ...PRESETS[l.preset] };
+            const resolved = { preset: l.preset, ...PRESETS[l.preset] };
+            if (l.sidebar != null) resolved.sidebar = !!l.sidebar;
+            return resolved;
           }
           // Fallback: Legacy-Flags oder unbekanntes Preset -> default-nah
           const hasSettings = (screen.value && screen.value.components || [])
             .some(n => n.slot === 'settings') && l.settingsColumn !== false;
           return {
             preset: l.preset || 'default',
+            sidebar: l.sidebar !== false,
             settingsCol: hasSettings,
             split: false,
           };
@@ -1612,6 +2127,9 @@ screens:
         const presetUnknown = computed(() =>
           !!rawLayout.value.preset && !PRESETS[rawLayout.value.preset]
         );
+        watch(() => layout.value.sidebar, (value) => {
+          sidebarOpen.value = value !== false;
+        }, { immediate: true });
 
         const sidebarScreens = computed(() => {
           if (!spec.value) return [];
@@ -1681,16 +2199,16 @@ screens:
           if (chatScroll.value) chatScroll.value.scrollTop = chatScroll.value.scrollHeight;
         });
 
-        const CANNED_REPLY = '<p>Verstanden — hier ist eine erste Antwort des Prototyps.</p>' +
-          '<ul><li>Diese Nachricht ist <strong>simuliert</strong> und demonstriert das Chat-Verhalten des Renderers.</li>' +
-          '<li>Reale Modell-Anbindung erfolgt später über die AISSIST-Plattform.</li></ul>';
+        const CANNED_REPLY = '<p>Hey ich bin AISSIST! Wie kann ich dir helfen?</p>';
         const CANVAS_REPLY = '<h2>Dummy-Ausgabe</h2>' +
           '<p>Ich habe deine Eingabe verarbeitet und dieses Artefakt erstellt, das du rechts einsehen und bearbeiten kannst.</p>' +
           '<h3>Ergebnis</h3>' +
           '<p>Dies ist ein Platzhaltertext fuer den Klickdummy. In der echten Umsetzung wird hier der generierte Freitext-Output angezeigt.</p>';
 
-        const sendMessage = (text, node) => {
-          const userNode = normalizeNode({ type: 'message', variant: 'user', props: { text } });
+        const sendMessage = (text, node, files = []) => {
+          const userProps = { text };
+          if (Array.isArray(files) && files.length) userProps.files = files;
+          const userNode = normalizeNode({ type: 'message', variant: 'user', props: userProps });
           runtimeMessages.value.push(userNode);
           scrollToBottom();
           setTimeout(() => {

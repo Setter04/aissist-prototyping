@@ -63,6 +63,8 @@ screens:
 - `slot: settings` wirkt nur bei `layout.preset: editor`.
 - `slot: left` und `slot: right` wirken nur bei `layout.preset: split`.
 - Falsche Slots werden ignoriert oder landen im Content-Bereich.
+- `layout.sidebar: true|false` kann den initialen Sidebar-Zustand eines
+  Screens setzen. Ohne Angabe greifen die Preset-Defaults.
 - `assumed: true` kann zur Markierung unsicherer Annahmen verwendet werden.
 - Unbekannte `type`-Werte rendern als rote Fallback-Box.
 - `message.user` rendert `props.text`; Datei-Tiles über `props.files`.
@@ -72,7 +74,13 @@ screens:
 - `panel`-Fortschritt nutzt `props.progress` und optional
   `props.progressLabel`.
 - `input.prompt` kann `props.counters`, `props.hint`, `props.rows` und
-  `children` aus `panel` oder `chip` nutzen.
+  `children` aus `panel` oder `chip` nutzen. Für eingebettetes Datei-Management
+  `panel.variant: file-manager` verwenden.
+- Prompt-Children aus `panel` sind standardmäßig verborgen und werden über den
+  Plus-Button im Prompt geöffnet. Wird eine Nachricht ohne geöffneten
+  `file-manager` gesendet, hängt der Renderer keine Dateien an. Ist der
+  `file-manager` geöffnet, werden aktive Dateien als Datei-Tiles an die
+  Nutzerinnen-Nachricht gehängt.
 
 ## Komponenten
 
@@ -84,7 +92,7 @@ screens:
 | `card` | `default`, `create`, `compact` | `label`, `description`, `icon`, `favorite`, `active`, `action` |
 | `list` | - | `items: [{label, icon, meta, action}]` |
 | `tabs` | `segmented`, `underline` | `items`, `active` |
-| `panel` | `collapsible`, `accordion`, `overlay` | `label`, `collapsed`, `progress`, `children` |
+| `panel` | `collapsible`, `accordion`, `overlay`, `file-manager`, `filter-row`, `sort-bar`, `image-category-picker` | `label`, `collapsed`, `progress`, `children`, variant-spezifische Props |
 | `upload` | - | `label`, `formats`, `maxSize` |
 | `message` | `user`, `assistant` | `text`, `html`, `files` |
 | `page` | - | Meta-Wrapper, normalerweise nicht direkt verwenden |
@@ -97,12 +105,27 @@ Für Detailmapping, Tokens und experimentelle Erweiterungen
 | Preset | Zweck | Slots |
 |---|---|---|
 | `default` | Chat, Listen, Galerien | Content-Bereich |
-| `editor` | Konfiguration + Vorschau | `settings` + Content |
+| `editor` | Konfiguration + Chat/Vorschau | `settings` + Chat-artiger Content |
 | `fullscreen` | fokussierte Formulare/Onboarding | Content-Bereich |
 | `split` | Vergleich, A/B, zwei Hälften | `left`, `right` |
 
-Die Sidebar ist globale Shell-Funktion und kein Preset-Schalter.
+Die Sidebar ist globale Shell-Funktion. Presets setzen nur den initialen Zustand:
+`default` und `editor` starten mit Sidebar, `fullscreen` und `split` ohne
+Sidebar. `layout.sidebar: true|false` überschreibt diesen Initialwert pro Screen.
+Das Menü-Icon bleibt statisch und toggelt die Sidebar danach manuell.
 Für Layoutdetails `references/LAYOUT-PRESETS.md` lesen.
+
+## Panel-Varianten
+
+| Variante | Zweck | Wichtige Props |
+|---|---|---|
+| `collapsible` | einklappbarer Container | `collapsed`, `progress`, `progressLabel`, `children` |
+| `accordion` | gestapelte Sektionen | `children` aus `panel` mit eigenen `children` |
+| `overlay` | Dialog-Panel | `label`, `children` |
+| `file-manager` | Dateien im Prompt aktivieren, filtern, suchen | `files: [{name, ext, active, image}]`, `progress`, `progressLabel`, `collapsed` |
+| `filter-row` | Select + Suche in einer Zeile | `selectPlaceholder`, `selectItems`, `searchPlaceholder` |
+| `sort-bar` | Sortiermenü | `label`, `items` |
+| `image-category-picker` | Bildkategorie plus visuelle Detailauswahl | `categories`, `sectionsLabel`, `sections: [{key, label, options}]` |
 
 ## Verschachtelungsmuster
 

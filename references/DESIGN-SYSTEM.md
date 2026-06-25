@@ -106,14 +106,14 @@ Eskalationsleiter (siehe Abschnitt 4).
 
 | # | Komponente | Beschreibung | Varianten |
 | --- | --- | --- | --- |
-| 1 | `page` | Screen-Rahmen einer View (Hero, Content, optionale Settings-Spalte) | gesteuert über `layout.preset`; Sidebar ist globale Shell |
+| 1 | `page` | Screen-Rahmen einer View (Hero, Content, optionale Settings-Spalte) | gesteuert über `layout.preset`; Sidebar ist globale Shell mit Preset-Initialwert |
 | 2 | `button` | Aktionselement, immer pill-förmig | `primary`, `outlined`, `icon`, `text` |
 | 3 | `input` | Alle Eingabefelder, outlined auf transparentem Grund | `text`, `textarea`, `select`, `search`, `slider`, `switch`, `colorpicker`, `prompt` |
 | 4 | `chip` | Kompaktes Status-/Auswahl-Element, pill | `active`, `neutral`, `removable`, `counter` |
 | 5 | `card` | Rahmenbasierter Container mit Titel, Text, Aktionszeile | `default`, `create`, `compact` |
 | 6 | `list` | Vertikale Navigationsliste (Sidebar) | — |
 | 7 | `tabs` | Umschalter zwischen Ansichten/Filtern | `segmented`, `underline` |
-| 8 | `panel` | Gerahmter, optional einklappbarer Container | `collapsible`, `accordion`, `overlay` |
+| 8 | `panel` | Gerahmter, optional einklappbarer Container und zusammengesetzte Kontrollfläche | `collapsible`, `accordion`, `overlay`, `file-manager`, `filter-row`, `sort-bar`, `image-category-picker` |
 | 9 | `upload` | Drag-&-Drop-Zone mit Status-Chips | — |
 | 10 | `message` | Chat-Nachricht im Verlauf | `user`, `assistant` |
 
@@ -122,9 +122,12 @@ Eskalationsleiter (siehe Abschnitt 4).
 **button** — `primary`: flat, accent-Fill, schwarzer Text, bold uppercase. `outlined`:
 accent-Rahmen, transparent. `icon`: runder Icon-Button (z. B. Senden). `text`: rahmenlos.
 
-**input** — `prompt` ist die zusammengesetzte Chat-Eingabe (Textarea + eingebettete Panels
-+ Chips + Senden-Button + optionale Zähler w/z/t). `slider` zeigt Wert-Pill rechts.
-`colorpicker` ist ein einklappbares Panel mit Swatches.
+**input** — `prompt` ist die zusammengesetzte Chat-Eingabe (Textarea,
+eingebettete Panels, Chips, Senden-Button und optionale Zähler w/z/t).
+Eingebettete Panels sind standardmäßig verborgen und werden über den Plus-Button
+im Prompt geöffnet. `slider` zeigt Wert-Pill rechts.
+`switch` nutzt den kompakten AISSIST-Toggle. `colorpicker` öffnet aus einem
+outlined Dropdown-Feld heraus Picker und Swatches.
 
 **chip** — `active`: accent-Fill, schwarzer Text. `neutral`: `#2E2E2E`. `removable`: outlined
 accent mit Close-Icon. `counter`: small, neutral.
@@ -134,6 +137,16 @@ Rahmen, zentrierter Plus-Button (CTA). `compact`: Datei-Karte mit Icon, Name, De
 
 **panel** — `collapsible`: einklappbar mit Header (Titel, Info-Icon, optionale Progress-Bar).
 `accordion`: gestapelte Sektionen mit Auswahl-Grid. `overlay`: zentrierter Dialog.
+`file-manager`: eingebettetes Prompt-Datei-Panel mit Aktiv-Toggle, Suche, Typfilter,
+Thumbnails und Dokumentenwissen-Pill; es wird erst nach Klick auf den Prompt-Plus
+sichtbar und hängt nur dann aktive Dateien an gesendete Nachrichten. `filter-row`: Select + Suche für Galerien.
+`sort-bar`: kompaktes Sortiermenü. `image-category-picker`: Kategorie-Select plus
+visuelles Optionsraster für Bildparameter.
+
+**page / sidebar** — Presets setzen den initialen Sidebar-Zustand
+(`default`/`editor`: sichtbar, `fullscreen`/`split`: verborgen). `layout.sidebar`
+überschreibt diesen Startwert pro Screen. Das App-Bar-Menü-Icon bleibt optisch
+statisch (`mdi-menu`) und toggelt danach den globalen Sidebar-Zustand.
 
 **message** — `user`: rechtsbündige Bubble (`#2A2A2A`), optional Datei-Tiles. `assistant`:
 linksbündiges Rich-Text-Layout ohne Bubble.
@@ -155,8 +168,8 @@ bleibt Screen-Level, `section` bleibt Content-Level.
 | `input.textarea` | `v-textarea` (variant="outlined" / "plain") |
 | `input.select` | `v-select` (rounded, multiple) |
 | `input.slider` | `v-slider` + Wert-Pill |
-| `input.switch` | `v-switch` (color="accent", inset) |
-| `input.colorpicker` | `v-color-picker` (modes=['hex']) |
+| `input.switch` | custom Toggle mit AISSIST-Akzentzustand |
+| `input.colorpicker` | `v-text-field` Trigger + `v-color-picker` (modes=['hex']) |
 | `chip` | `v-chip` (rounded="pill", variant="flat"/"outlined", closable) |
 | `card` | `v-card` / `v-sheet` (variant="outlined", rounded="lg") |
 | `list` | `v-list` + `v-list-item` + `v-list-subheader` |
@@ -164,6 +177,10 @@ bleibt Screen-Level, `section` bleibt Content-Level.
 | `tabs.underline` | `v-tabs` (custom Styling) |
 | `panel.collapsible` / `accordion` | `v-expansion-panels` / `v-sheet` + `v-divider` |
 | `panel.overlay` | `v-dialog` + `v-sheet` (rounded="xl") |
+| `panel.file-manager` | custom Panel + Filtertabs + Datei-Karten + custom Toggle |
+| `panel.filter-row` | `v-select` + `v-text-field` |
+| `panel.sort-bar` | custom Dropdown-Menü |
+| `panel.image-category-picker` | `v-select` + custom Optionsgrid |
 | `panel` Progress | `v-progress-linear` (color="accent", rounded) |
 | `upload` | custom Dropzone-`div` + `v-btn` + `v-chip` |
 | `message` | custom `div` (Bubble) / `v-html`-Container |
